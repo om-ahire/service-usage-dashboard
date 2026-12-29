@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Pulse · Service overview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #15253c;
+      font: 14px system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: #11243b;
+      color: white;
+    }
+    main,
+    nav {
+      width: min(1120px, 94%);
+      margin: auto;
+    }
+    nav,
+    .row,
+    .filters,
+    .alert,
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      height: 62px;
+    }
+    nav b {
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    nav span {
+      border-left: 1px solid #617084;
+      padding-left: 16px;
+      color: #d5deeb;
+    }
+    .row,
+    .bar,
+    .alert {
+      justify-content: space-between;
+    }
+    main {
+      padding: 30px 0;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      letter-spacing: -1px;
+      font-size: 29px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p,
+    small,
+    details,
+    th {
+      color: #596b80;
+    }
+    p {
+      margin-top: 5px;
+    }
+    input,
+    select,
+    button {
+      border: 1px solid #ced7e2;
+      border-radius: 7px;
+      background: white;
+      padding: 9px;
+      color: inherit;
+      font: inherit;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #eef4fa;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 23px 0 16px;
+    }
+    article,
+    section {
+      background: white;
+      border: 1px solid #dee5ee;
+      border-radius: 13px;
+      box-shadow: 0 2px 4px #14284705;
+    }
+    article {
+      padding: 20px;
+      position: relative;
+      color: #52657c;
+      font-weight: 500;
+    }
+    article strong {
+      display: block;
+      font-size: clamp(22px, 2.2vw, 32px);
+      letter-spacing: -1px;
+      color: #14263d;
+      margin-top: 7px;
+    }
+    article svg {
+      position: absolute;
+      right: 5%;
+      bottom: 22%;
+      width: 30%;
+      height: 44%;
+    }
+    .alert {
+      padding: 16px 20px;
+      background: #fff5e8;
+      border: 1px solid #f4d4ad;
+      border-radius: 11px;
+      color: #853909;
+      margin-bottom: 18px;
+    }
+    .alert button {
+      border-color: #ebc397;
+      font-weight: 600;
+    }
+    .alert p {
+      color: #804719;
+    }
+    .bar {
+      padding: 17px 20px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      text-align: right;
+      width: 100%;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 11px 19px;
+      border-top: 1px solid #e7ebf2;
+    }
+    th {
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td svg {
+      vertical-align: middle;
+      width: 124px;
+      height: 32px;
+    }
+    td button {
+      border: none;
+      padding: 2px 0;
+      font-weight: 650;
+      text-align: left;
+      background: transparent;
+    }
+    small {
+      display: block;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    td:last-child {
+      font-weight: 600;
+    }
+    .up {
+      color: #b74416;
+    }
+    .down {
+      color: #007767;
+    }
+    details {
+      padding: 16px 20px;
+      border-top: 1px solid #e7ebf2;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    @media (max-width: 950px) {
+      article svg {
+        position: static;
+        width: 100%;
+        height: 30px;
+        margin-top: 10px;
+      }
+    }
+    @media (max-width: 650px) {
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      article {
+        padding: 12px;
+      }
+      article svg {
+        position: absolute;
+        width: 38%;
+        height: 40px;
+      }
+      input {
+        max-width: 140px;
+      }
+      .filters {
+        gap: 5px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <svg width="31" height="31" viewBox="0 0 32 32">
+        <path
+          d="M1 17h8l5-13 5 24 5-16 3 5h5"
+          stroke="#4fe1bb"
+          stroke-width="3"
+          fill="none"
+          stroke-linejoin="round"
+        /></svg
+      ><b>Pulse</b><span>Operations</span>
+    </nav>
+  </header>
+  <main>
+    <div class="row">
+      <div>
+        <h1>Service overview</h1>
+        <p id="caption">Loading usage…</p>
+      </div>
+      <div class="filters">
+        <select aria-label="Service" id="service">
+          <option value="">All services</option>
+        </select>
+        <input type="date" aria-label="Start date" id="start" />–<input
+          type="date"
+          aria-label="End date"
+          id="end"
+        /><button id="reset">Reset</button>
+      </div>
+    </div>
+    <div id="summary"></div>
+    <section>
+      <div class="bar">
+        <h2>Service breakdown</h2>
+        <input
+          type="search"
+          placeholder="Search table…"
+          aria-label="Search table"
+          id="query"
+        />
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Service / region</th>
+              <th>Requests</th>
+              <th>Errors</th>
+              <th>Error rate</th>
+              <th>Daily error rate</th>
+              <th id="change">Change</th>
+            </tr>
+          </thead>
+          <tbody id="bodyRows"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Data quality · 239 of 240 service days available</summary>
+        One duplicate payments-api row was removed on Oct 12. On Oct 19 a second
+        record labeled Payments-API conflicts with the usual payments-api entry.
+        It was excluded and web-gateway is missing. Gaps stay blank. Two missing
+        latency values and one negative cost do not affect these metrics.
+        <p>
+          Error rate is total errors divided by total requests. Each chart uses
+          its own scale. Change compares the last two equal windows in
+          percentage points. A missing day in either window hides the
+          comparison.
+        </p>
+      </details>
+    </section>
+  </main>
+  <script src="/metrics.js"></script>
+  <script src="/app.js"></script>
+</html>
